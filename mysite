@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>ASH — Luxury Jewelry</title>
+
+<style>
+:root{
+    --bg:#000;
+    --text:#eaeaea;
+    --accent:#4ddede;
+    --card:#0f4c4c;
+}
+
+body.light{
+    --bg:#f5f5f5;
+    --text:#111;
+    --accent:#0f4c4c;
+    --card:#dfeeee;
+}
+
+body{
+    margin:0;
+    font-family:"Times New Roman", serif;
+    background:var(--bg);
+    color:var(--text);
+    transition:.5s;
+}
+
+.header{
+    background:linear-gradient(135deg,#0f4c4c,#000);
+    text-align:center;
+    padding:8%;
+    transition:.6s;
+}
+
+body.light .header{
+    background:linear-gradient(135deg,#ffffff,#dfeeee);
+    color:#111;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+.header h1{
+    font-size:420%;
+    letter-spacing:0.4em;
+}
+
+.header p{
+    font-size:180%;
+    opacity:.8;
+}
+
+.menu{
+    text-align:center;
+    margin:3%;
+}
+
+.menu button{
+    background:transparent;
+    border:1px solid var(--accent);
+    color:var(--accent);
+    padding:15px 30px;
+    margin:8px;
+    font-size:18px;
+    cursor:pointer;
+    transition:.4s;
+}
+
+.menu button:hover{
+    background:var(--accent);
+    color:#000;
+    transform:scale(1.1);
+}
+
+.section{
+    max-height:0;
+    opacity:0;
+    overflow:hidden;
+    transition:1s;
+    margin:0 6%;
+}
+
+.section.active{
+    max-height:5000px;
+    opacity:1;
+    padding:6%;
+}
+
+.section h2{
+    font-size:300%;
+    margin-bottom:30px;
+    color:var(--accent);
+}
+
+.section p{
+    font-size:170%;
+    line-height:1.9;
+    margin-bottom:25px;
+}
+
+/* ГАЛЕРЕЯ */
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+    gap:20px;
+}
+
+.item{
+    height:220px;
+    border:2px dashed var(--accent);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    border-radius:8px;
+    transition:.4s;
+}
+
+.item:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 10px var(--accent);
+}
+
+.item img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* КНОПКА */
+.theme-btn{
+    position:fixed;
+    top:20px;
+    right:20px;
+    padding:12px 22px;
+    border-radius:30px;
+    border:1px solid var(--accent);
+    background:transparent;
+    color:var(--accent);
+    cursor:pointer;
+}
+
+/* ТАБЛИЦА */
+.material-table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:30px;
+    font-size:150%;
+    opacity:0;
+    transform:translateY(40px);
+    transition:1s;
+}
+
+.section.active .material-table{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.material-table th,
+.material-table td{
+    border:1px solid var(--accent);
+    padding:15px;
+}
+
+.material-table th{
+    background:var(--card);
+}
+
+.material-table tr:nth-child(even){
+    background:rgba(255,255,255,0.05);
+}
+
+.material-table tr:hover{
+    background:var(--accent);
+    color:#000;
+}
+</style>
+
+<script>
+function showSection(id){
+    let sections=document.getElementsByClassName("section");
+    for(let i=0;i<sections.length;i++){
+        sections[i].classList.remove("active");
+    }
+    document.getElementById(id).classList.add("active");
+}
+
+function toggleTheme(){
+    document.body.classList.toggle("light");
+}
+</script>
+</head>
+
+<body>
+
+<button class="theme-btn" onclick="toggleTheme()">Сменить тему</button>
+
+<div class="header">
+<h1>ASH</h1>
+<p>Ювелирное искусство нового поколения. Роскошь, стиль и индивидуальность в каждом изделии.</p>
+</div>
+
+<div class="menu">
+<button onclick="showSection('about')">О бренде</button>
+<button onclick="showSection('collection')">Коллекция</button>
+<button onclick="showSection('materials')">Материалы</button>
+<button onclick="showSection('philosophy')">Философия</button>
+<button onclick="showSection('contacts')">Контакты</button>
+</div>
+
+<!-- О БРЕНДЕ -->
+<section id="about" class="section">
+<h2>О бренде</h2>
+<p>ASH — это больше, чем ювелирный бренд. Это целая вселенная эстетики, вкуса и внутренней философии. Мы создаем украшения, которые становятся продолжением личности, отражают характер и подчеркивают индивидуальность каждого человека. В мире, где многое становится массовым, ASH выбирает путь уникальности и глубины.</p>
+<p>Наш бренд родился из стремления объединить современный дизайн с вечной классикой. Мы внимательно изучаем тенденции, но не следуем им слепо — мы переосмысливаем их и создаем нечто новое. Каждая коллекция — это результат вдохновения, экспериментов и поиска идеального баланса между формой и содержанием.</p>
+<p>В процессе создания украшений мы уделяем особое внимание деталям. От первых эскизов до финальной полировки — каждый этап проходит под строгим контролем. Мы верим, что именно в деталях рождается совершенство, и именно они делают изделие по-настоящему ценным.</p>
+<p>ASH ориентирован на людей, которые ценят не только внешний вид, но и смысл. Наши украшения — это не просто аксессуары, это символы, которые могут рассказывать истории, хранить воспоминания и передавать эмоции.</p>
+<p>Мы стремимся к тому, чтобы каждое изделие было не только красивым, но и значимым. Именно поэтому ASH выбирают те, кто ищет нечто большее, чем просто украшение — они ищут отражение себя.</p>
+<p>ASH — это выбор уверенных, стильных и осознанных людей, которые ценят качество, эстетику и глубину.</p>
+</section>
+
+<!-- КОЛЛЕКЦИЯ -->
+<section id="collection" class="section">
+<h2>Коллекция (50 позиций)</h2>
+<div class="gallery"> <!-- 50 мест под фото --> <div class="item"><img src="https://i.pinimg.com/1200x/e7/97/ef/e797effaeba2986003b0088f303ba787.jpg" alt="Фото 1"></div> <div class="item"><img src="https://i.pinimg.com/736x/80/b2/80/80b280dd33cf10668ccde19785e27df3.jpg" alt="Фото 2"></div> <div class="item"><img src="https://i.pinimg.com/736x/ef/da/3d/efda3d4dea033abd637bd8295007c8d5.jpg" alt="Фото 3"></div> <div class="item"><img src="https://i.pinimg.com/1200x/48/17/9d/48179d21098ca693a01dfe1dd3805bf5.jpg" alt="Фото 4"></div> <div class="item"><img src="https://i.pinimg.com/1200x/b5/80/7f/b5807f03a63423bfaff5a2ffb429e57a.jpg" alt="Фото 5"></div> <div class="item"><img src="https://i.pinimg.com/1200x/c9/6a/0b/c96a0bb52acff8064455d179101a8701.jpg" alt="Фото 6"></div> <div class="item"><img src="https://i.pinimg.com/736x/f6/91/ea/f691eace127f2ff7c517977113608c26.jpg" alt="Фото 7"></div> <div class="item"><img src="https://i.pinimg.com/736x/e2/12/ef/e212ef1739fa3ed28c09072086d50399.jpg" alt="Фото 8"></div> <div class="item"><img src="https://i.pinimg.com/736x/d4/20/05/d42005794b419676c4f71c5adba79e19.jpg" alt="Фото 9"></div> <div class="item"><img src="https://i.pinimg.com/736x/14/ad/79/14ad79f8ddef0ed594836e329ece7a03.jpg" alt="Фото 10"></div> <div class="item"><img src="https://i.pinimg.com/736x/d4/ab/38/d4ab381bd85d650eba4ecf10a2acb1bc.jpg" alt="Фото 11"></div> <div class="item"><img src="https://i.pinimg.com/736x/78/e6/43/78e6438b1285afc50f83795347ba9dbf.jpg" alt="Фото 12"></div> <div class="item"><img src="https://i.pinimg.com/736x/dc/58/c0/dc58c0806677fb54728c50466ca789c4.jpg" alt="Фото 13"></div> <div class="item"><img src="https://i.pinimg.com/736x/22/a1/72/22a1728ec2ae22e1c3026eeb66219af0.jpg" alt="Фото 14"></div> <div class="item"><img src="https://i.pinimg.com/736x/af/a7/13/afa713d1078e7aa0cc2c5f281d6de634.jpg" alt="Фото 15"></div> <div class="item"><img src="https://i.pinimg.com/736x/68/a8/72/68a8724bd1940278bcc22c56a0614942.jpg" alt="Фото 16"></div> <div class="item"><img src="https://i.pinimg.com/1200x/ab/97/fa/ab97faca55a8350242ba4af38980e89d.jpg" alt="Фото 17"></div> <div class="item"><img src="https://i.pinimg.com/1200x/51/48/31/5148314ae92df656a9f18979590127e2.jpg" alt="Фото 18"></div> <div class="item"><img src="https://i.pinimg.com/1200x/40/00/09/400009b236b6cd22b4ce944df35dcf4e.jpg" alt="Фото 19"></div> <div class="item"><img src="https://i.pinimg.com/1200x/36/cd/c2/36cdc280ffcbb87af63998bbbde089a7.jpg" alt="Фото 20"></div> <div class="item"><img src="https://i.pinimg.com/1200x/2d/6c/9d/2d6c9d40e2821775ca5d5c61459d9dd7.jpg" alt="Фото 21"></div> <div class="item"><img src="https://i.pinimg.com/1200x/7c/f9/00/7cf9000f303c25201b119d3d1f6745e2.jpg" alt="Фото 22"></div> <div class="item"><img src="https://i.pinimg.com/736x/8b/14/f6/8b14f66900a9dc38f6780d9f9189e28b.jpg" alt="Фото 23"></div> <div class="item"><img src="https://i.pinimg.com/1200x/f2/48/bb/f248bb3f94cad9b01c1a2a93dd1f71e6.jpg" alt="Фото 24"></div> <div class="item"><img src="https://i.pinimg.com/736x/6b/ed/c9/6bedc97f4eb8b481645ab1e204813ff4.jpg" alt="Фото 25"></div> <div class="item"><img src="https://i.pinimg.com/736x/2e/38/1f/2e381f26b81a8c273fd3e28be8a4da58.jpg" alt="Фото 26"></div> <div class="item"><img src="https://i.pinimg.com/736x/2e/38/1f/2e381f26b81a8c273fd3e28be8a4da58.jpg" alt="Фото 27"></div> <div class="item"><img src="https://i.pinimg.com/736x/ab/6e/37/ab6e37f878358a67b8910b7f608c12a8.jpg" alt="Фото 28"></div> <div class="item"><img src="https://i.pinimg.com/736x/22/1f/78/221f78f161078295a771357299dcf0e4.jpg" alt="Фото 29"></div> <div class="item"><img src="https://i.pinimg.com/736x/c7/0e/1f/c70e1ff2d6e81e9ddd2be458dc15ab4f.jpg" alt="Фото 30"></div> <div class="item"><img src="https://i.pinimg.com/736x/f1/05/50/f10550a2705b71a368db6c1508dc3d50.jpg" alt="Фото 31"></div> <div class="item"><img src="https://i.pinimg.com/1200x/8e/51/d4/8e51d4d7856c1d188616680f20faa164.jpg" alt="Фото 32"></div> <div class="item"><img src="https://i.pinimg.com/736x/4b/31/82/4b31821c89c2497f0942f9277a1287aa.jpg" alt="Фото 33"></div> <div class="item"><img src="https://i.pinimg.com/1200x/47/da/eb/47daeb461db3e2c97fee70121089d56f.jpg" alt="Фото 34"></div> <div class="item"><img src="https://i.pinimg.com/736x/68/a7/cf/68a7cf1cbdb76a5265ea5a876c4bfec1.jpg" alt="Фото 35"></div> <div class="item"><img src="https://i.pinimg.com/736x/6e/aa/53/6eaa53baf666a1356f869a82d4f77cf0.jpg" alt="Фото 36"></div> <div class="item"><img src="https://i.pinimg.com/736x/e9/90/29/e99029fe58b105859d65a496e5d4af10.jpg" alt="Фото 37"></div> <div class="item"><img src="https://i.pinimg.com/736x/c1/65/80/c16580919126769e88330459602e2da1.jpg" alt="Фото 38"></div> <div class="item"><img src="https://i.pinimg.com/736x/b8/54/27/b8542701a15db4607cb119f0483ef31f.jpg" alt="Фото 39"></div> <div class="item"><img src="https://i.pinimg.com/736x/0e/f4/f0/0ef4f059131d526c6378c4f7d3d23232.jpg" alt="Фото 40"></div> <div class="item"><img src="https://i.pinimg.com/736x/5c/65/6d/5c656d7cd1b7ed7e9b9f52682752e9bb.jpg" alt="Фото 41"></div> <div class="item"><img src="https://i.pinimg.com/1200x/c3/1b/99/c31b99c5ca0464a531062c6f98973db6.jpg" alt="Фото 42"></div> <div class="item"><img src="https://i.pinimg.com/736x/dd/9b/a0/dd9ba09d49729f5edb15446945fe0757.jpg" alt="Фото 43"></div> <div class="item"><img src="https://i.pinimg.com/736x/1e/48/48/1e4848334969653fc5a042864571d16c.jpg" alt="Фото 44"></div> <div class="item"><img src="https://i.pinimg.com/736x/28/6f/61/286f61aa2895a7a391c668a8f4480491.jpg" alt="Фото 45"></div> <div class="item"><img src="https://i.pinimg.com/736x/86/66/80/866680a53d5f97d01ae9f0628bd6a52e.jpg" alt="Фото 46"></div> <div class="item"><img src="https://i.pinimg.com/736x/f4/cf/b8/f4cfb8f8bbbbda51937bdd8254b8e414.jpg" alt="Фото 47"></div> <div class="item"><img src="https://i.pinimg.com/1200x/30/99/a8/3099a8e381d56b46b4533f75a5588409.jpg" alt="Фото 48"></div> <div class="item"><img src="https://i.pinimg.com/1200x/f4/56/50/f456509a4344ffb3d09b81e6c2aa8da0.jpg" alt="Фото 49"></div> <div class="item"><img src="https://i.pinimg.com/736x/70/97/cc/7097cc53b85d7c5477ac78fcd0fa1118.jpg" alt="Фото 50"></div> </div> </section> 
+
+<!-- МАТЕРИАЛЫ -->
+<section id="materials" class="section">
+<h2>Материалы</h2>
+
+<p>Материалы — это основа любого ювелирного изделия, и в ASH мы уделяем им особое внимание. Мы используем только тщательно отобранные металлы и камни, чтобы гарантировать высокое качество и долговечность каждого украшения.</p>
+<p>В наших изделиях используется золото различных оттенков, серебро высокой пробы и современные сплавы, которые обеспечивают прочность и устойчивость к внешним воздействиям. Мы стремимся к тому, чтобы украшения сохраняли свой первоначальный вид на протяжении многих лет.</p>
+<p>Драгоценные и полудрагоценные камни подбираются вручную. Мы учитываем их цвет, чистоту, огранку и блеск, чтобы добиться идеального визуального эффекта. Каждый камень проходит проверку, прежде чем стать частью украшения.</p>
+<p>Мы также активно используем современные технологии обработки материалов. Это позволяет нам создавать более легкие, удобные и износостойкие изделия, не теряя при этом их эстетической ценности.</p>
+<p>Контроль качества осуществляется на каждом этапе производства. Мы проверяем изделия не только на соответствие стандартам, но и на соответствие нашим внутренним принципам качества и эстетики.</p>
+<p>Таким образом, материалы ASH — это сочетание традиций, инноваций и безупречного подхода к каждой детали.</p>
+
+<h3 style="font-size:220%; color:var(--accent);">Используемые материалы</h3>
+
+<table class="material-table">
+<tr><th>Материал</th><th>Описание</th><th>Особенности</th></tr>
+<tr><td>Золото</td><td>Жёлтое, белое, розовое</td><td>Долговечность</td></tr>
+<tr><td>Серебро</td><td>925 проба</td><td>Универсальность</td></tr>
+<tr><td>Платина</td><td>Редкий металл</td><td>Прочность</td></tr>
+<tr><td>Бриллианты</td><td>Натуральные</td><td>Блеск</td></tr>
+<tr><td>Сапфиры</td><td>Драгоценные</td><td>Цвет</td></tr>
+<tr><td>Жемчуг</td><td>Натуральный</td><td>Классика</td></tr>
+</table>
+
+</section>
+
+<!-- ФИЛОСОФИЯ -->
+<section id="philosophy" class="section">
+<h2>Философия</h2>
+<p>Философия ASH строится вокруг идеи осознанной роскоши. Мы убеждены, что истинная ценность заключается не в демонстрации, а в глубине, смысле и внутреннем ощущении гармонии.</p>
+<p>В современном мире, где все стремится к скорости и массовости, мы выбираем путь осмысленного творчества. Каждое украшение создается не просто как продукт, а как история, как отражение эмоций и переживаний.</p>
+<p>Мы верим, что украшения должны быть частью жизни человека, сопровождать его в важных моментах и становиться символами значимых событий. Именно поэтому наши изделия обладают универсальностью и глубиной.</p>
+<p>Минимализм — одна из ключевых ценностей бренда. Мы избегаем излишней декоративности, делая акцент на чистоте линий, форме и пропорциях. Это позволяет создавать украшения, которые остаются актуальными вне времени.</p>
+<p>ASH — это про баланс: между искусством и функциональностью, между внешним и внутренним, между традициями и современностью. Мы стремимся к тому, чтобы каждое изделие было гармоничным во всех аспектах.</p>
+<p>Наша философия — это приглашение к осознанности, стилю и глубине. Это выбор тех, кто понимает, что настоящая роскошь начинается изнутри.</p>
+</section>
+
+<!-- КОНТАКТЫ -->
+<section id="contacts" class="section">
+<h2>Контакты</h2>
+<p>Телефон: +996 553 282 619</p>
+<p>Email: ash.jewelry@mail.com</p>
+<p>Instagram: @ash.jewelry</p>
+</section>
+
+</body>
+</html>
